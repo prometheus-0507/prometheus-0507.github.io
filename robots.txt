@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://prometheus-0507.github.io/sitemap.xml
