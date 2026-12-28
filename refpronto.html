@@ -88,6 +88,14 @@ p{margin:0;text-wrap:pretty}a{color:inherit}svg{display:block}
 .trilha a{text-underline-offset:3px}
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rp-topo{padding-block:clamp(10px,2vw,24px) clamp(22px,3vw,36px)}
+.rp-tut{display:inline-flex;align-items:center;gap:12px;margin-top:20px;min-height:58px;padding:9px 22px 9px 10px;border:1.5px solid var(--linha);border-radius:999px;background:#fff;color:var(--noite);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.rp-tut svg{width:40px;height:40px;flex:none;color:var(--laranja);transition:transform .2s}
+.rp-tut span{display:flex;flex-direction:column;line-height:1.2}
+.rp-tut b{font-weight:700;font-size:1.05rem;color:var(--azul)}
+.rp-tut small{font-size:.88rem;color:var(--suave)}
+.rp-tut:hover{border-color:var(--laranja);box-shadow:0 8px 22px rgb(232 82 45/.16);transform:translateY(-1px)}
+.rp-tut:hover svg{transform:scale(1.08)}
+.rp-tut:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .rp-topo h1{color:var(--azul);font-size:clamp(3.4rem,11vw,8.4rem)}
 .rp-topo p{font-size:clamp(1.15rem,2vw,1.5rem);max-width:38ch;margin-top:10px}
 .rp-form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:end;padding:clamp(18px,2.4vw,28px);border-radius:22px;background:var(--gelo)}
@@ -124,7 +132,8 @@ input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--laranja
 </style>
 <main id="inicio"><div class="dentro">
   <p class="trilha"><a href="index.html">Início</a> / RefPronto</p>
-  <div class="rp-topo"><h1>RefPronto</h1><p>Encontre referências para o seu trabalho e baixe tudo em Word, já no padrão da ABNT. Grátis.</p></div>
+  <div class="rp-topo"><h1>RefPronto</h1><p>Encontre referências para o seu trabalho e baixe tudo em Word, já no padrão da ABNT. Grátis.</p>
+  <button class="rp-tut" id="rp-tut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#fff"/></svg><span><b>Ver tutorial</b><small>Aprenda a usar em poucos minutos</small></span></button></div>
   <form class="rp-form" id="rp-form" role="search">
     <div class="campo grande"><label for="rp-termos">Palavras-chave</label><input id="rp-termos" name="termos" type="search" placeholder="Ex.: evasão escolar ensino médio" autocomplete="off" enterkeyhint="search"></div>
     <div class="campo idioma"><label for="rp-idioma">Idioma</label><select id="rp-idioma" name="idioma"><option value="auto">Automático (o das palavras)</option><option value="pt">Português</option><option value="en">Inglês</option><option value="es">Espanhol</option><option value="qualquer">Qualquer idioma</option></select></div>
@@ -485,6 +494,8 @@ footer p{font-size:.82rem}
 }
 
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script><script>
+(() => { const b = document.getElementById('rp-tut'); if (b) b.addEventListener('click', () => { if (window.gtag) gtag('event', 'clique_tutorial', { pagina: 'refpronto' }); }); })();
+</script>
 </body>
 </html>
