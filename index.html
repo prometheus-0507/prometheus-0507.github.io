@@ -188,6 +188,82 @@ footer p{font-size:.82rem}
   <p>Usamos cookies do Google Analytics só para contar as visitas do site.</p>
   <div><button class="nao" id="cookie-nao" type="button">Recusar</button><button class="sim" id="cookie-sim" type="button">Aceitar</button></div>
 </div>
+<!-- ===== ROLETA DE DESCONTO (botão flutuante + janela) ===== -->
+<style>.rl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t l" "r l";grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,72px);align-items:start;padding-block:clamp(14px,2vw,28px) clamp(48px,7vw,96px)}
+.rl-selo{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--laranja);color:#fff;font-weight:700;font-size:.95rem}
+.rl h1{color:var(--azul);font-size:clamp(3rem,8.6vw,6.6rem)}
+.rl h1 em{font-style:normal;color:var(--laranja)}
+.rl-sub{font-size:clamp(1.12rem,1.9vw,1.4rem);max-width:34ch;margin-top:10px}
+.rl-texto{grid-area:t;padding-top:clamp(20px,4vw,60px)}.rl-lado{grid-area:l}
+.rl-regras{grid-area:r;align-self:start;list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px;max-width:46ch}
+.rl-regras li{display:flex;gap:12px;align-items:flex-start;color:var(--suave)}
+.rl-regras li::before{content:"";flex:none;width:10px;height:10px;margin-top:.55em;border-radius:3px;background:var(--laranja);transform:rotate(45deg)}
+.rl-regras b{color:var(--noite)}
+.rl-palco{position:relative;width:min(100%,520px);margin-inline:auto;aspect-ratio:1}
+.rl-palco>svg:not(.rl-seta){width:100%;height:100%;display:block;filter:drop-shadow(0 24px 40px rgb(12 21 71/.28))}
+.rl-roda{transition:transform 5.2s cubic-bezier(.12,.72,.08,1);transform-origin:0 0}
+.rl-roda.rl-gira{animation:rl-gira .6s linear infinite}
+@keyframes rl-gira{to{transform:rotate(360deg)}}
+.rl-seta{position:absolute;left:50%;top:-2%;width:13%;height:auto;pointer-events:none;transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgb(12 21 71/.35));z-index:2}
+.rl-girar{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border:6px solid #fff;border-radius:50%;background:var(--laranja);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px rgb(12 21 71/.35);transition:transform .15s,background .2s}
+.rl-girar span{font:400 clamp(1.4rem,4.2vw,2.4rem)/1 Anton,Impact,sans-serif;letter-spacing:.5px}
+.rl-girar:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.05)}
+.rl-girar:disabled{cursor:default;background:var(--noite)}
+.rl-girar:focus-visible{outline:4px solid var(--azul);outline-offset:4px}
+.rl-status{min-height:1.6em;margin-top:18px;text-align:center;font-weight:600;color:var(--suave)}
+.rl-res{margin-top:28px;padding:clamp(20px,2.6vw,30px);border-radius:24px;background:var(--noite);color:#fff;max-width:520px;box-shadow:0 18px 40px rgb(12 21 71/.22)}
+.rl-res[hidden],.rl-fim[hidden],.rl-teste[hidden]{display:none}
+.rl-ganhou{font-weight:600;color:#C9D1F3}
+.rl-pct{display:block;font:400 clamp(4.2rem,11vw,6.6rem)/1 Anton,Impact,sans-serif;color:#FFC83D;margin-top:4px}
+.rl-pct+small{display:block;font-size:1.1rem;font-weight:600;margin-top:2px}
+.rl-cod{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-top:18px;padding:12px 16px;border:2px dashed #4C61DB;border-radius:14px}
+.rl-cod b{font:700 1.4rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:1px}
+.rl-cod span{font-size:.88rem;color:#A9B4E8}
+.rl-dados{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0;font-size:.96rem}
+.rl-dados dt{color:#A9B4E8}.rl-dados dd{margin:0;font-weight:600}
+.rl-res .botao{width:100%;justify-content:center;margin-top:20px}
+.rl-dica{margin-top:12px;font-size:.92rem;color:#C9D1F3;text-align:center}
+.rl-fim{margin-top:24px;padding:18px 20px;border-radius:16px;background:var(--gelo);font-weight:600}
+.rl-teste{position:fixed;left:12px;bottom:12px;z-index:8;display:flex;gap:10px;align-items:center;padding:8px 10px 8px 14px;border-radius:12px;background:#FFC83D;color:var(--noite);font-size:.85rem;font-weight:700;box-shadow:0 8px 20px rgb(12 21 71/.2)}
+.rl-teste button{min-height:36px;padding:4px 12px;border:0;border-radius:9px;background:var(--noite);color:#fff;font:600 .85rem Outfit,Arial,sans-serif;cursor:pointer}
+@media(max-width:900px){.rl{grid-template-columns:1fr;grid-template-areas:"t" "l" "r"}.rl-texto{text-align:center;padding-top:0}.rl-sub,.rl-regras{margin-inline:auto}.rl-lado{margin-top:26px}.rl-regras{margin-top:34px;padding-top:24px;border-top:1px solid var(--linha)}.rl-res{margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.rl-roda{transition:none}}
+.rl-flut{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:8;display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 22px 8px 9px;border:0;border-radius:999px;background:var(--laranja);color:#fff;font:700 1.02rem Outfit,Arial,sans-serif;cursor:pointer;box-shadow:0 12px 26px rgb(232 82 45/.38);animation:rl-pulsa 2.4s ease-in-out infinite}
+.rl-flut[hidden]{display:none}
+.rl-flut b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;font-size:1.35rem}
+.rl-flut:hover{background:#C43E1C}
+@keyframes rl-pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.rl-janela{width:min(560px,100% - 20px);max-width:none;max-height:calc(100dvh - 20px);padding:clamp(22px,3vw,34px);border:0;border-radius:26px;background:#fff;color:var(--noite);overflow:auto;text-align:center;box-shadow:0 30px 70px rgb(12 21 71/.4)}
+.rl-janela::backdrop{background:rgb(12 21 71/.62);backdrop-filter:blur(3px)}
+.rl-janela[open]{animation:rl-abre .25s ease-out}
+@keyframes rl-abre{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.rl-janela h2{color:var(--azul);font-size:clamp(2.1rem,7vw,3.2rem);padding-inline:44px}
+.rl-janela h2 em{font-style:normal;color:var(--laranja)}
+.rl-jsub{color:var(--suave);margin-top:6px}
+.rl-janela .rl-palco{width:min(100%,380px);margin-top:18px}
+.rl-janela .rl-res{text-align:left;margin-inline:auto;margin-top:18px}
+.rl-fechar{position:absolute;right:12px;top:12px;width:46px;height:46px;border:0;border-radius:50%;background:var(--gelo);color:var(--noite);font:400 1.8rem/1 Outfit,Arial,sans-serif;cursor:pointer}
+.rl-fechar:hover{background:var(--noite);color:#fff}
+.rl-regras-link{display:inline-block;margin-top:14px;font-size:.92rem;color:var(--suave);text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.rl-flut,.rl-janela[open]{animation:none}}</style>
+<button class="rl-flut" id="rl-flut" type="button" aria-haspopup="dialog"><b aria-hidden="true">🎁</b><span>Ganhe até 15% OFF</span></button>
+<dialog class="rl-janela" id="rl-janela" aria-labelledby="rl-jtit">
+  <button class="rl-fechar" type="button" aria-label="Fechar">×</button>
+  <h2 id="rl-jtit">Gire e ganhe até <em>15% OFF</em></h2>
+  <p class="rl-jsub">Desconto de 5% a 15% em escrita e orientação. Um giro por pessoa.</p>
+      <div class="rl-palco"><svg class="rl-seta" viewBox="0 0 60 70"><path d="M30 68L4 18A26 26 0 1 1 56 18Z" fill="#E8522D" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="30" cy="24" r="9" fill="#fff"/></svg><svg viewBox="-280 -280 560 560" aria-hidden="true"><circle r="276" fill="#0C1547"/><circle cx="262.0" cy="0.0" r="6" fill="#fff"/><circle cx="249.2" cy="81.0" r="6" fill="#FFC83D"/><circle cx="212.0" cy="154.0" r="6" fill="#fff"/><circle cx="154.0" cy="212.0" r="6" fill="#FFC83D"/><circle cx="81.0" cy="249.2" r="6" fill="#fff"/><circle cx="0.0" cy="262.0" r="6" fill="#FFC83D"/><circle cx="-81.0" cy="249.2" r="6" fill="#fff"/><circle cx="-154.0" cy="212.0" r="6" fill="#FFC83D"/><circle cx="-212.0" cy="154.0" r="6" fill="#fff"/><circle cx="-249.2" cy="81.0" r="6" fill="#FFC83D"/><circle cx="-262.0" cy="0.0" r="6" fill="#fff"/><circle cx="-249.2" cy="-81.0" r="6" fill="#FFC83D"/><circle cx="-212.0" cy="-154.0" r="6" fill="#fff"/><circle cx="-154.0" cy="-212.0" r="6" fill="#FFC83D"/><circle cx="-81.0" cy="-249.2" r="6" fill="#fff"/><circle cx="-0.0" cy="-262.0" r="6" fill="#FFC83D"/><circle cx="81.0" cy="-249.2" r="6" fill="#fff"/><circle cx="154.0" cy="-212.0" r="6" fill="#FFC83D"/><circle cx="212.0" cy="-154.0" r="6" fill="#fff"/><circle cx="249.2" cy="-81.0" r="6" fill="#FFC83D"/><g id="rl-roda" class="rl-roda"><path d="M0 0L0.0 -250.0A250 250 0 0 1 146.9 -202.3Z" fill="#1930C2"/><g transform="rotate(18.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fff">5%</text></g><path d="M0 0L146.9 -202.3A250 250 0 0 1 237.8 -77.3Z" fill="#E8522D"/><g transform="rotate(54.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fff">10%</text></g><path d="M0 0L237.8 -77.3A250 250 0 0 1 237.8 77.3Z" fill="#0C1547"/><g transform="rotate(90.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fff">7%</text></g><path d="M0 0L237.8 77.3A250 250 0 0 1 146.9 202.3Z" fill="#3346B8"/><g transform="rotate(126.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fff">12%</text></g><path d="M0 0L146.9 202.3A250 250 0 0 1 0.0 250.0Z" fill="#E8522D"/><g transform="rotate(162.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fff">5%</text></g><path d="M0 0L0.0 250.0A250 250 0 0 1 -146.9 202.3Z" fill="#FFC83D"/><g transform="rotate(198.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="54" fill="#0C1547">15%</text></g><path d="M0 0L-146.9 202.3A250 250 0 0 1 -237.8 77.3Z" fill="#0C1547"/><g transform="rotate(234.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fff">7%</text></g><path d="M0 0L-237.8 77.3A250 250 0 0 1 -237.8 -77.3Z" fill="#1930C2"/><g transform="rotate(270.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fff">10%</text></g><path d="M0 0L-237.8 -77.3A250 250 0 0 1 -146.9 -202.3Z" fill="#E8522D"/><g transform="rotate(306.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fff">5%</text></g><path d="M0 0L-146.9 -202.3A250 250 0 0 1 -0.0 -250.0Z" fill="#3346B8"/><g transform="rotate(342.0)"><text x="0" y="-172" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="46" fill="#fff">7%</text></g><circle r="250" fill="none" stroke="#0C1547" stroke-width="4"/></g></svg><button class="rl-girar" id="rl-girar" type="button" aria-label="Girar a roleta"><span>GIRAR</span></button></div>
+      <p class="rl-status" id="rl-status" role="status" aria-live="polite"></p>
+      <section class="rl-res" id="rl-res" aria-label="Seu desconto" hidden>
+        <p class="rl-ganhou">🎉 Parabéns! Você ganhou</p>
+        <b class="rl-pct" id="rl-pct"></b><small>de desconto na Prometheus</small>
+        <div class="rl-cod"><b id="rl-cod"></b><span>seu código</span></div>
+        <dl class="rl-dados"><dt>Sorteado em</dt><dd id="rl-quando"></dd><dt>Agora</dt><dd id="rl-agora"></dd></dl>
+        <a class="botao" id="rl-zap" href="https://wa.me/5598987695345" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar no WhatsApp</a>
+        <p class="rl-dica">📸 Tire um print desta tela e mande junto.</p>
+      </section>
+  <a class="rl-regras-link" href="roleta.html">Ver as regras</a>
+</dialog>
+<div class="rl-teste" id="rl-teste" hidden>MODO TESTE <button id="rl-zerar" type="button">Girar de novo</button></div>
 
 <!-- ===== DESENHOS: logo, ícones dos cursos e das redes (Font Awesome Free, licença CC BY 4.0) ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -249,8 +325,117 @@ footer p{font-size:.82rem}
     });
   }
 
+  // ===== Avisos no celular (Pushover) =====
+  // Endereço do intermediário no Cloudflare. Vazio = avisos desligados.
+  const AVISOS_URL = '';
+  if (AVISOS_URL) {
+    const avisa = (tipo, extra) => {
+      try {
+        const d = JSON.stringify(Object.assign({ tipo, pagina: location.pathname, titulo: document.title.split('|')[0].trim(), origem: document.referrer }, extra || {}));
+        if (!(navigator.sendBeacon && navigator.sendBeacon(AVISOS_URL, d))) fetch(AVISOS_URL, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
+      } catch (e) {}
+    };
+    window.prometheusAviso = avisa;
+    const p = location.pathname;
+    if (/\/artigos\//.test(p)) avisa('blog');
+    else if (/refpronto\.html$/.test(p)) avisa('refpronto');
+    else if (/materiais\.html$/.test(p)) avisa('materiais');
+    document.addEventListener('click', e => {
+      const prod = e.target.closest('.prod');
+      const a = e.target.closest('a');
+      if (!a) return;
+      if (prod && a.classList.contains('botao')) { avisa('material', { produto: (prod.querySelector('h2') || {}).textContent || '' }); return; }
+      if (a.matches('[data-zap], a[href*="wa.me"]')) avisa('whatsapp', { texto: a.textContent.trim().slice(0, 60) });
+    });
+  }
+
   $('ano').textContent = new Date().getFullYear();
 }
+</script>
+<script>
+// ===== Roleta de desconto =====
+(() => {
+  const ROLETA_URL = '';                        // endereço do Worker + /roleta. Vazio = sorteio no navegador (teste)
+  const FAIXAS = [[5, 38], [7, 27], [10, 25], [12, 8], [15, 2]];   // [desconto, chance em %]
+  const FATIAS = [5, 10, 7, 12, 5, 15, 7, 10, 5, 7];                  // ordem das fatias na roda (sentido horário a partir do topo)
+  const K = 'prometheus-roleta', KID = 'prometheus-roleta-id';
+  const $ = id => document.getElementById(id);
+  const roda = $('rl-roda'), btn = $('rl-girar'), res = $('rl-res'), status = $('rl-status');
+  const guarda = { ler(k) { try { return localStorage.getItem(k); } catch { return null; } }, por(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const fmt = d => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(d).replace(',', ' às');
+  const teste = !ROLETA_URL;
+  if (!roda) return;
+  if (teste && $('rl-teste') && /^(localhost|127\.|$)/.test(location.hostname)) $('rl-teste').hidden = false;
+
+  let id = guarda.ler(KID);
+  if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join(''); guarda.por(KID, id); }
+
+  function sorteiaLocal() {
+    const n = crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32 * 100;
+    let soma = 0, d = FAIXAS[0][0];
+    for (const [v, c] of FAIXAS) { soma += c; if (n < soma) { d = v; break; } }
+    const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(6));
+    const c = Array.from(r, b => L[b % L.length]).join('');
+    return { desconto: d, codigo: `PRM-${c.slice(0, 4)}-${c.slice(4)}`, quando: new Date().toISOString() };
+  }
+  async function sorteia() {
+    if (teste) return sorteiaLocal();
+    const r = await fetch(ROLETA_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ aparelho: id }) });
+    if (!r.ok) throw new Error('falha');
+    return r.json();
+  }
+
+  let angulo = 0;
+  function paraFatia(d, rapido) {
+    const opcoes = FATIAS.map((v, i) => v === d ? i : -1).filter(i => i >= 0);
+    const i = opcoes[Math.floor(Math.random() * opcoes.length)];
+    const passo = 360 / FATIAS.length, ajuste = (Math.random() - .5) * passo * .6;
+    const alvo = 360 - (i * passo + passo / 2) + ajuste;
+    angulo = angulo - (angulo % 360) + (rapido ? 0 : 360 * 6) + alvo;
+    roda.style.transition = rapido ? 'none' : '';
+    roda.style.transform = `rotate(${angulo}deg)`;
+  }
+
+  let relogio;
+  function mostra(r, animar) {
+    $('rl-pct').textContent = r.desconto + '%';
+    $('rl-cod').textContent = r.codigo;
+    $('rl-quando').textContent = fmt(new Date(r.quando));
+    const msg = `Oi! Girei a Roleta de desconto do site e ganhei ${r.desconto}% de desconto. Código: ${r.codigo}. Sorteado em ${fmt(new Date(r.quando))}.`;
+    $('rl-zap').href = 'https://wa.me/5598987695345?text=' + encodeURIComponent(msg);
+    res.hidden = false; document.body.classList.add('rl-feito');
+    btn.disabled = true; btn.querySelector('span').textContent = r.desconto + '%';
+    clearInterval(relogio); const tic = () => $('rl-agora').textContent = fmt(new Date()); tic(); relogio = setInterval(tic, 1000);
+    const f = $('rl-flut'); if (f) f.querySelector('span').textContent = `Seu desconto: ${r.desconto}%`;
+    if (animar) { status.textContent = `Você ganhou ${r.desconto}% de desconto!`; if (matchMedia('(max-width:900px)').matches || res.closest('dialog')) res.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (window.gtag && animar) gtag('event', 'roleta_desconto', { desconto: r.desconto });
+    if (window.prometheusAviso && animar) window.prometheusAviso('roleta', { produto: r.desconto + '% · ' + r.codigo });
+  }
+
+  const salvo = guarda.ler(K);
+  if (salvo) { try { const r = JSON.parse(salvo); paraFatia(r.desconto, true); mostra(r, false); } catch {} }
+
+  btn.addEventListener('click', async () => {
+    if (guarda.ler(K)) return;
+    btn.disabled = true; status.textContent = 'Girando…'; roda.classList.add('rl-gira');
+    let r;
+    try { r = await sorteia(); } catch { status.textContent = 'Não deu para girar agora. Confira a internet e tente de novo.'; btn.disabled = false; roda.classList.remove('rl-gira'); return; }
+    roda.classList.remove('rl-gira');
+    if (r.bloqueado) { status.textContent = 'Esta rede já usou a roleta. Se você ainda não girou, chame a gente no WhatsApp.'; return; }
+    paraFatia(r.desconto, false);
+    const fim = () => { guarda.por(K, JSON.stringify(r)); mostra(r, true); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fim(); else roda.addEventListener('transitionend', fim, { once: true });
+  });
+
+  // janela da roleta na página inicial
+  const jan = $('rl-janela'), fl = $('rl-flut');
+  if (jan && fl) {
+    fl.addEventListener('click', () => { jan.showModal(); if (window.gtag) gtag('event', 'abrir_roleta'); });
+    jan.addEventListener('click', e => { if (e.target === jan || e.target.closest('.rl-fechar')) jan.close(); });
+  }
+  const z = $('rl-zerar'); if (z) z.addEventListener('click', () => { try { localStorage.removeItem(K); } catch {} location.reload(); });
+})();
+
 </script>
 </body>
 </html>
